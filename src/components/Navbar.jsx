@@ -42,6 +42,7 @@ const Navbar = ({ inventoryItems = [], setFilteredItems }) => {
             <div className="search-container">
               <FaSearch className="search-icon-inside" />
               <input
+              
                 type="text"
                 value={searchTerm}
                 className="search-input"
