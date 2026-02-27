@@ -460,153 +460,237 @@ a{
 
 .gap-text.red { color: #e53e3e; font-weight: bold; }
 .gap-text.orange { color: #dd6b20; font-weight: bold; }
-/* --- Recipes Container --- */
-.recipes-container {
-  padding: 25px 30px; /* تقليل المسافات الخارجية */
-  background-color: #f8fafc;
+/* 1. الحاوية الأساسية للصفحة */
+/* --- إعدادات عامة مريحة للعين --- */
+.recipes-page-wrapper {
+  padding: 40px 20px;
+  background-color: #f8fafc; /* خلفية هادئة جداً */
   min-height: 100vh;
-  font-size: 15px; /* صغرنا الخط الأساسي */
+  display: flex;
+  justify-content: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* الكارت الرئيسي للوصفة */
-.recipe-card {
-  background: white;
-  border-radius: 16px;
-  padding: 30px; /* صغرنا الـ padding من 50 لـ 30 */
-  max-width: 900px; /* تقليل العرض الأقصى ليكون ملموماً */
-  margin: 0 auto;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  border: 1px solid #f1f5f9;
+/* --- الكارت الرئيسي بنسب متوازنة --- */
+.recipe-card-large {
+  background: #ffffff;
+  width: 100%;
+  max-width: 900px; /* حجم مريح لا يشتت الانتباه */
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid #eef2f6;
 }
 
-/* القسم العلوي (العنوان والصورة) */
-.card-top-section {
+/* --- الهيدر: النصوص بجانب الفيديو --- */
+.card-header-section {
   display: flex;
   justify-content: space-between;
-  align-items: center; /* توسيط العناصر رأسياً لراحة العين */
-  margin-bottom: 30px;
+  align-items: flex-start;
+  gap: 40px;
 }
 
-.recipe-info h2 {
-  font-size: 28px; /* تصغير العنوان الضخم (كان 42) */
+.recipe-main-info {
+  flex: 1;
+}
+
+.premium-tag {
+  display: inline-block;
+  background: #f0fdf4;
+  color: #16a34a;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.recipe-title {
+  font-size: 32px;
   font-weight: 800;
-  margin: 0 0 10px 0;
   color: #1e293b;
+  margin: 0 0 15px 0;
 }
 
-.recipe-description {
+.recipe-lead-text {
+  font-size: 15px;
   color: #64748b;
-  font-size: 15px; /* تصغير خط الوصف (كان 20) */
-  max-width: 550px;
   line-height: 1.6;
+  margin-bottom: 20px;
 }
 
-/* حاوية الصورة */
-.recipe-image-container {
-  width: 280px; /* تصغير حجم الصورة (كان 350) */
-  height: 170px; /* تصغير الارتفاع (كان 200) */
-  border-radius: 12px;
+/* --- تفاصيل الوقت والصعوبة --- */
+.recipe-meta {
+  display: flex;
+  gap: 20px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-label {
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.meta-value {
+  font-size: 14px;
+  font-weight: 700;
+  color: #334155;
+}
+
+/* --- صندوق الفيديو المودرن --- */
+.recipe-video-box {
+  width: 320px;
+  height: 200px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  margin-left: 20px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  background: #000;
 }
 
-.recipe-image-container img {
+.main-recipe-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-/* --- قسم المكونات --- */
-.ingredients-section h3 {
-  font-size: 18px; /* تصغير العنوان (كان 26) */
-  font-weight: 700;
-  margin-bottom: 15px;
+.recipe-card-large:hover .main-recipe-video {
+  transform: scale(1.05);
+}
+
+.video-overlay-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+  pointer-events: none;
+}
+
+/* --- الفواصل --- */
+.premium-divider {
+  border: 0;
+  border-top: 1px solid #f1f5f9;
+  margin: 30px 0;
+}
+
+/* --- شبكة المكونات --- */
+.section-subtitle {
+  font-size: 18px;
   color: #1e293b;
+  margin-bottom: 20px;
+  font-weight: 700;
 }
 
-.ingredients-list {
-  list-style: none;
-  padding: 0;
+.ingredients-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* عرض المكونات في عمودين لتقليل طول الكارت */
-  gap: 10px 20px;
+  grid-template-columns: repeat(2, 1fr); /* عمودين لسهولة القراءة */
+  gap: 12px 30px;
+  padding: 0;
+  list-style: none;
 }
 
-.ingredients-list li {
+.ingredients-grid li {
   display: flex;
   align-items: center;
+  font-size: 14px;
   color: #475569;
-  font-size: 14px; /* تصغير الخط (كان 19) */
 }
 
-.dot {
-  width: 6px; /* تصغير الدائرة */
+.dot-icon {
+  width: 6px;
   height: 6px;
   background: #cbd5e1;
   border-radius: 50%;
   margin-right: 12px;
 }
 
-.divider {
-  border: 0;
-  border-top: 1px solid #f1f5f9;
-  margin: 25px 0; /* تقليل المسافات بين الأقسام */
-}
-
-/* --- الفوتر والأزرار --- */
-.card-footer {
+/* --- الفوتر والحسابات المالية --- */
+.card-action-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.action-btns {
+.financial-summary {
+  display: flex;
+  gap: 40px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.profit-highlight .stat-value {
+  color: #10b981; /* لون أخضر بروفيشنال */
+}
+
+/* --- الأزرار --- */
+.buttons-group {
   display: flex;
   gap: 12px;
 }
 
-.btn-select, .btn-generate {
-  padding: 10px 24px; /* تصغير حجم الأزرار (كانت 15 35) */
-  font-size: 14px;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
-.btn-select {
-  border: 1px solid #e2e8f0;
+.btn-secondary-large {
   background: #f8fafc;
-  font-weight: 500;
-}
-
-.btn-generate {
-  background: #22c55e;
-  color: white;
-  border: none;
-  font-weight: 600;
-}
-
-/* صندوق السعر */
-.price-box {
-  background: #fff;
-  padding: 15px 25px; /* تصغير الـ padding */
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  padding: 12px 24px;
   border-radius: 12px;
-  border: 1px solid #f1f5f9;
-  min-width: 280px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.price-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 6px;
-  font-size: 14px; /* تصغير الخط (كان 18) */
+.btn-primary-large {
+  background: #1e293b; /* كحلي غامق بروفيشنال */
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.price-label { color: #94a3b8; }
-.price-value { font-weight: 700; color: #1e293b; }
-.profit { color: #10b981; } 
+.btn-primary-large:hover {
+  background: #0f172a;
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.15);
+}
 
+/* --- التجاوب مع الشاشات الصغيرة --- */
+@media (max-width: 768px) {
+  .card-header-section {
+    flex-direction: column-reverse;
+  }
+  .recipe-video-box {
+    width: 100%;
+  }
+  .ingredients-grid {
+    grid-template-columns: 1fr;
+  }
+  .card-action-footer {
+    flex-direction: column;
+    gap: 25px;
+    align-items: flex-start;
+  }
+}
 /* Recommended Changes*/
 .recommendations-section {
   margin-top: 50px;
