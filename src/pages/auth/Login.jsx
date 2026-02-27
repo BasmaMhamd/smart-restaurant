@@ -36,7 +36,7 @@ export default function Login() {
         <form className="login-form" onSubmit={handleSubmit}>
           <h2 className="login-title">Login</h2>
           
-     إ
+     
           {errorMsg && <p style={{ color: '#ff4d4d', fontSize: '14px', textAlign: 'center' }}>{errorMsg}</p>}
 
           <input
@@ -45,7 +45,7 @@ export default function Login() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            disabled={loading} // تعطيل الإدخال أثناء التحميل
+            disabled={loading}     
           />
 
           <input
@@ -57,7 +57,7 @@ export default function Login() {
             disabled={loading}
           />
 
-          {/* تغيير نص الزرار أثناء التحميل */}
+         
           <button type="submit" disabled={loading}>
             {loading ? "Logging in..." : "Login"}
           </button>

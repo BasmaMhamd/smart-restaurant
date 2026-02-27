@@ -3,13 +3,13 @@ import "../styles/layout.css";
 import logo from "../img/dinner-img.png";
 import {SidebarData} from "./Data";
 import { NavLink } from "react-router-dom";
-import { useState } from "react";
+
 import { FaSignOutAlt } from "react-icons/fa";
 
 
  const Sidebar=()=> {
   const { logout } = useAuth();
-  const [selected,setSelected]=useState(0);
+ 
   return (
     
     

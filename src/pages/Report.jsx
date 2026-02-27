@@ -26,7 +26,7 @@ export default function Report() {
         </div>
       </div>
 
-      {/* ملخص سريع (Summary Cards) */}
+      
       <div className="summary-grid">
         <div className="summary-item">
           <span className="label">Total Revenue</span>
@@ -46,7 +46,6 @@ export default function Report() {
         </div>
       </div>
 
-      {/* جدول البيانات التفصيلي */}
       <div className="report-table-card">
         <h3>Recent Transactions</h3>
         <table className="styled-table">

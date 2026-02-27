@@ -8,7 +8,6 @@ export default function Recipes() {
       <div className="recipes-page-wrapper">
         <div className="recipe-card-large">
           
-          {/* القسم العلوي: العنوان، الوصف والفيديو */}
           <div className="card-header-section">
             <div className="recipe-main-info">
               <span className="premium-tag">Featured Recipe</span>
@@ -48,7 +47,7 @@ export default function Recipes() {
 
           <hr className="premium-divider" />
 
-          {/* قسم المكونات بتصميم Grid */}
+         
           <div className="ingredients-container">
             <h3 className="section-subtitle">Required Ingredients</h3>
             <ul className="ingredients-grid">
@@ -63,7 +62,7 @@ export default function Recipes() {
 
           <hr className="premium-divider" />
 
-          {/* الفوتر: الحسابات المالية والأزرار */}
+          
           <div className="card-action-footer">
             <div className="financial-summary">
               <div className="stat-box">
